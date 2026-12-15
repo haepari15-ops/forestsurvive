@@ -1,5 +1,12 @@
 const express=require('express'),http=require('http'),{WebSocketServer}=require('ws');
-const app=express();app.use(express.static(__dirname+'/public'));
+const fs=require('fs'),path=require('path'),app=express();
+// public 폴더가 있으면 거기서, 없으면(파일이 루트에 올라간 경우) 루트에서 index.html/game.js/shaders.js 를 찾아 제공
+const pub=path.join(__dirname,'public'),root=fs.existsSync(path.join(pub,'index.html'))?pub:__dirname;
+if(root===pub)app.use(express.static(pub));
+else['game.js','shaders.js'].forEach(f=>app.get('/'+f,(q,r)=>r.sendFile(path.join(root,f))));
+app.get('/',(q,r)=>{const f=path.join(root,'index.html');
+  if(fs.existsSync(f))r.sendFile(f);
+  else r.status(500).send('index.html 을 찾을 수 없습니다. GitHub 저장소에 public 폴더(index.html, game.js, shaders.js)가 올라갔는지 확인하세요. 서버가 본 파일: '+fs.readdirSync(__dirname).join(', '))});
 const srv=http.createServer(app),wss=new WebSocketServer({server:srv});
 const S=600,H=300,WN=[['유리병',3,10],['전기충격기',5,5],['섬광탄',4,18],['신호탄',4,22]];
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
