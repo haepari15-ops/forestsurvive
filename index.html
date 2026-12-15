@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>달빛 숲의 술래</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Malgun Gothic',sans-serif;color:#dfe8ff;user-select:none}
+canvas{display:block}.ov{position:fixed;pointer-events:none}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#0b1224,#000);z-index:9;text-align:center}
+#menu h1{font-size:46px;letter-spacing:6px;color:#c9d8ff;text-shadow:0 0 30px #4a6bff}
+#menu p{max-width:560px;line-height:1.7;color:#8fa0c8;font-size:14px}
+button{font-size:20px;padding:12px 40px;background:#1b2850;color:#fff;border:1px solid #5b78ff;border-radius:6px;cursor:pointer}
+button:hover{background:#2a3c78}
+#hud{top:14px;right:14px;width:170px;text-align:center}
+#mini{width:170px;height:170px;border-radius:50%;border:2px solid #5b78ff;box-shadow:0 0 18px #000;background:#050a14}
+#prog{margin-top:8px;font-size:14px;text-shadow:0 0 4px #000}
+#barw{height:8px;background:#0a1020;border:1px solid #345;margin-top:4px}#bar{height:100%;width:0;background:linear-gradient(90deg,#c33,#fc3,#4f8)}
+#time{top:14px;left:50%;transform:translateX(-50%);font-size:26px;text-shadow:0 0 8px #000}
+#msg{top:22%;width:100%;text-align:center;font-size:24px;text-shadow:0 0 10px #000;opacity:0;transition:opacity .4s}
+#prompt{bottom:22%;width:100%;text-align:center;font-size:19px;text-shadow:0 0 8px #000}
+#stam{bottom:24px;left:24px;width:200px;height:8px;background:#0008;border:1px solid #567}#stam i{display:block;height:100%;background:#7fd}
+#wep{bottom:40px;left:24px;font-size:16px}
+#info{bottom:70px;left:24px;font-size:15px;color:#f88}
+#cross{top:50%;left:50%;width:4px;height:4px;background:#fff8;border-radius:50%;transform:translate(-50%,-50%)}
+#vig{inset:0;background:radial-gradient(transparent 45%,#000d 100%)}
+#terror{inset:0;background:radial-gradient(transparent 30%,#a00c 100%);opacity:0}
+#flash{inset:0;background:#fff;opacity:0}
+#rg{top:62%;left:50%;width:380px;height:26px;transform:translateX(-50%);background:#111c;border:2px solid #89f;display:none}
+#rz{position:absolute;left:38%;width:24%;height:100%;background:#3c6a}#rm{position:absolute;top:-4px;width:6px;height:34px;background:#fff}
+#end{position:fixed;inset:0;background:#000c;display:none;flex-direction:column;align-items:center;justify-content:center;font-size:32px;z-index:8;gap:20px}
+</style></head><body>
+<div id="menu"><h1>달빛 숲의 술래</h1><p>보름달이 뜬 거대한 숲. 최대 4명, 1명은 괴물(술래), 나머지는 시민.<br>괴물은 35초 뒤에 풀려납니다. 발전기 5개를 모두 가동하고 두 탈출구 중 하나로 탈출하세요. (제한시간 5분)<br><br>
+WASD 이동 · Shift 달리기 · Space 점프 · E 상호작용(발전기/캐비넷은 길게) · 클릭 무기 사용/괴물 공격 · F 손전등 · G 그림자 켜기/끄기(느리면 끄세요)<br>🔊 소리를 켜고 헤드폰을 쓰면 발소리 방향이 들립니다</p>
+<button id="btn">매칭 시작</button><button id="cx" style="display:none;margin-top:10px;font-size:15px;padding:8px 24px">매칭 취소</button><p id="qtxt"></p></div>
+<div class="ov" id="vig"></div><div class="ov" id="terror"></div><div class="ov" id="flash"></div><div class="ov" id="cross"></div>
+<div class="ov" id="hud"><canvas id="mini" width="170" height="170"></canvas><div id="prog"></div><div id="barw"><div id="bar"></div></div></div>
+<div class="ov" id="time"></div><div class="ov" id="msg"></div><div class="ov" id="prompt"></div>
+<div class="ov" id="stam"><i></i></div><div class="ov" id="wep"></div><div class="ov" id="info"></div>
+<div class="ov" id="rg"><div id="rz"></div><div id="rm"></div></div>
+<div id="end"><div id="etxt"></div><button onclick="location.reload()">다시 하기</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="shaders.js"></script><script src="game.js"></script></body></html>
